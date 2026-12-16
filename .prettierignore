@@ -1,0 +1,6 @@
+# Gerados ou mantidos por ferramentas
+pnpm-lock.yaml
+node_modules/
+
+# Exemplos propositalmente fora do padrão (usados na demonstração)
+demo/*.ts
