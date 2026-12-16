@@ -90,14 +90,15 @@ O Node executa os arquivos `.ts` diretamente: ele apaga as anotações de tipo e
 
 ## Comandos de qualidade
 
-| Comando             | O que faz                                                    | Altera arquivos? |
-| ------------------- | ------------------------------------------------------------ | ---------------- |
-| `pnpm format`       | Formata o código **e organiza os imports**                   | Sim              |
-| `pnpm format:check` | Só verifica a formatação e os imports                        | Não              |
-| `pnpm lint`         | Aponta problemas de qualidade                                | Não              |
-| `pnpm lint:fix`     | Corrige o que tem correção automática                        | Sim              |
-| `pnpm typecheck`    | Verifica tipos com `tsc --noEmit`                            | Não              |
-| `pnpm check`        | Roda `format:check`, `lint`, `typecheck` e `test`, como o CI | Não              |
+| Comando             | O que faz                                                        | Altera arquivos?          |
+| ------------------- | ---------------------------------------------------------------- | ------------------------- |
+| `pnpm format`       | Formata o código **e organiza os imports**                       | Sim                       |
+| `pnpm format:check` | Só verifica a formatação e os imports                            | Não                       |
+| `pnpm lint`         | Aponta problemas de qualidade                                    | Não                       |
+| `pnpm lint:fix`     | Corrige o que tem correção automática                            | Sim                       |
+| `pnpm typecheck`    | Verifica tipos com `tsc --noEmit`                                | Não                       |
+| `pnpm check`        | Roda `format:check`, `lint`, `typecheck` e `test`, como o CI     | Não                       |
+| `pnpm demo:reset`   | Volta o repositório ao estado da `main` no GitHub após um ensaio | Sim (descarta alterações) |
 
 ### Formatador
 
