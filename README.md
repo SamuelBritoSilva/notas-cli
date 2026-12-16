@@ -147,6 +147,13 @@ Para configurar a proteção: **Settings → Branches → Add branch ruleset** (
 
 O passo a passo dos 9 cenários da apresentação, com comandos e resultados esperados, está em [`demo/roteiro.md`](demo/roteiro.md). A pasta `demo/` guarda arquivos propositalmente errados, ignorados pelo Prettier e pelo ESLint, que são copiados para `src/` durante a demonstração.
 
+## Documentação
+
+- [`docs/arquitetura.md`](docs/arquitetura.md): estrutura do repositório e justificativa de cada decisão.
+- [`docs/aprofundamento.md`](docs/aprofundamento.md): como cada ferramenta funciona, vantagens, limitações e alternativas.
+- [`docs/validacao.md`](docs/validacao.md): testes executados para cada requisito, com as saídas reais.
+- [`docs/perguntas.md`](docs/perguntas.md): perguntas prováveis da banca, com respostas.
+
 ## Estrutura de diretórios
 
 ```
@@ -158,7 +165,7 @@ notas-cli/
 ├── .vscode/                   # formatar ao salvar e extensões recomendadas
 ├── data/turma.json            # dados de entrada
 ├── demo/                      # arquivos ruins para a demonstração + roteiro
-├── docs/                      # decisões de arquitetura
+├── docs/                      # arquitetura, aprofundamento, validação e perguntas
 ├── src/
 │   ├── domain/                # tipos e regras de negócio puras
 │   ├── io/                    # leitura do arquivo JSON
