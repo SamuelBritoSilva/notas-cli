@@ -153,6 +153,7 @@ O passo a passo dos 9 cenários da apresentação, com comandos e resultados esp
 - [`docs/aprofundamento.md`](docs/aprofundamento.md): como cada ferramenta funciona, vantagens, limitações e alternativas.
 - [`docs/validacao.md`](docs/validacao.md): testes executados para cada requisito, com as saídas reais.
 - [`docs/perguntas.md`](docs/perguntas.md): perguntas prováveis da banca, com respostas.
+- [`docs/apresentacao.md`](docs/apresentacao.md): divisão da apresentação, tempos e checklist.
 
 ## Estrutura de diretórios
 
