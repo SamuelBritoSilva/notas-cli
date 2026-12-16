@@ -154,6 +154,7 @@ O passo a passo dos 9 cenários da apresentação, com comandos e resultados esp
 - [`docs/validacao.md`](docs/validacao.md): testes executados para cada requisito, com as saídas reais.
 - [`docs/perguntas.md`](docs/perguntas.md): perguntas prováveis da banca, com respostas.
 - [`docs/apresentacao.md`](docs/apresentacao.md): divisão da apresentação, tempos e checklist.
+- [`docs/windows.md`](docs/windows.md): preparar a máquina Windows e resetar a demonstração entre ensaios.
 
 ## Estrutura de diretórios
 

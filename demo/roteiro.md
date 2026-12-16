@@ -122,4 +122,4 @@ git commit --no-verify -m "qualquer coisa"
 
 O `--no-verify` pula os hooks. Por isso existe a camada remota: o GitHub Actions roda `pnpm check` em todo push e Pull Request, e a proteção da branch `main` impede o merge sem CI verde.
 
-Para voltar ao estado inicial após o ensaio: `git reset --hard origin/main && git clean -fd`.
+Para voltar ao estado inicial após o ensaio: `pnpm demo:reset` (veja [docs/windows.md](../docs/windows.md)).
