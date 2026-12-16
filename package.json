@@ -17,7 +17,8 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
-    "prepare": "husky"
+    "prepare": "husky",
+    "demo:reset": "git checkout -f main && git reset --hard origin/main && git clean -fd && pnpm install --frozen-lockfile"
   },
   "lint-staged": {
     "*.{ts,js}": [
