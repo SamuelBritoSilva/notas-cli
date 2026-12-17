@@ -1,0 +1,68 @@
+name: Windows
+
+# Confere que o ambiente funciona no Windows, incluindo os hooks do Git.
+# Não é um check obrigatório da branch main; serve para validar a máquina da apresentação.
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    name: Instalação, checks e hooks no Windows
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash # Git Bash, o mesmo shell que o Git usa para rodar os hooks
+    steps:
+      - name: Mostrar a configuração de finais de linha do Git
+        run: git config --show-origin --get core.autocrlf || echo "core.autocrlf não definido"
+
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Instalar (ativa os hooks pelo script prepare)
+        run: pnpm install --frozen-lockfile
+
+      - name: Conferir hooks ativos e finais de linha LF
+        run: |
+          git config core.hooksPath
+          git ls-files --eol .husky/pre-commit .husky/commit-msg
+          if git ls-files --eol .husky/pre-commit .husky/commit-msg | grep -q 'w/crlf'; then
+            echo "Hooks com CRLF na cópia de trabalho"; exit 1
+          fi
+
+      - name: Rodar os checks do projeto
+        run: pnpm check
+
+      - name: Simular os cenários 7, 8 e 9 da demonstração
+        run: |
+          git config user.name "CI"
+          git config user.email "ci@example.com"
+
+          cp demo/03-problemas-lint.ts src/verificar.ts
+          git add src/verificar.ts
+          if git commit -m "feat: adiciona verificação"; then
+            echo "ERRO: o pre-commit deveria ter bloqueado"; exit 1
+          fi
+          echo "OK: pre-commit bloqueou o commit com erro de lint"
+          git restore --staged src/verificar.ts && rm src/verificar.ts
+
+          cp demo/01-formatacao-ruim.ts src/estatisticas.ts
+          git add src/estatisticas.ts
+          if git commit -m "arrumei umas coisas"; then
+            echo "ERRO: o commit-msg deveria ter bloqueado"; exit 1
+          fi
+          echo "OK: commit-msg bloqueou a mensagem fora do padrão"
+
+          git commit -m "feat: adiciona resumo da turma"
+          echo "OK: commit válido criado"
+          git log --oneline -1
+          pnpm format:check

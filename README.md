@@ -90,14 +90,15 @@ O Node executa os arquivos `.ts` diretamente: ele apaga as anotações de tipo e
 
 ## Comandos de qualidade
 
-| Comando             | O que faz                                                    | Altera arquivos? |
-| ------------------- | ------------------------------------------------------------ | ---------------- |
-| `pnpm format`       | Formata o código **e organiza os imports**                   | Sim              |
-| `pnpm format:check` | Só verifica a formatação e os imports                        | Não              |
-| `pnpm lint`         | Aponta problemas de qualidade                                | Não              |
-| `pnpm lint:fix`     | Corrige o que tem correção automática                        | Sim              |
-| `pnpm typecheck`    | Verifica tipos com `tsc --noEmit`                            | Não              |
-| `pnpm check`        | Roda `format:check`, `lint`, `typecheck` e `test`, como o CI | Não              |
+| Comando             | O que faz                                                        | Altera arquivos?          |
+| ------------------- | ---------------------------------------------------------------- | ------------------------- |
+| `pnpm format`       | Formata o código **e organiza os imports**                       | Sim                       |
+| `pnpm format:check` | Só verifica a formatação e os imports                            | Não                       |
+| `pnpm lint`         | Aponta problemas de qualidade                                    | Não                       |
+| `pnpm lint:fix`     | Corrige o que tem correção automática                            | Sim                       |
+| `pnpm typecheck`    | Verifica tipos com `tsc --noEmit`                                | Não                       |
+| `pnpm check`        | Roda `format:check`, `lint`, `typecheck` e `test`, como o CI     | Não                       |
+| `pnpm demo:reset`   | Volta o repositório ao estado da `main` no GitHub após um ensaio | Sim (descarta alterações) |
 
 ### Formatador
 
@@ -147,6 +148,15 @@ Para configurar a proteção: **Settings → Branches → Add branch ruleset** (
 
 O passo a passo dos 9 cenários da apresentação, com comandos e resultados esperados, está em [`demo/roteiro.md`](demo/roteiro.md). A pasta `demo/` guarda arquivos propositalmente errados, ignorados pelo Prettier e pelo ESLint, que são copiados para `src/` durante a demonstração.
 
+## Documentação
+
+- [`docs/arquitetura.md`](docs/arquitetura.md): estrutura do repositório e justificativa de cada decisão.
+- [`docs/aprofundamento.md`](docs/aprofundamento.md): como cada ferramenta funciona, vantagens, limitações e alternativas.
+- [`docs/validacao.md`](docs/validacao.md): testes executados para cada requisito, com as saídas reais.
+- [`docs/perguntas.md`](docs/perguntas.md): perguntas prováveis da banca, com respostas.
+- [`docs/apresentacao.md`](docs/apresentacao.md): divisão da apresentação, tempos e checklist.
+- [`docs/windows.md`](docs/windows.md): preparar a máquina Windows e resetar a demonstração entre ensaios.
+
 ## Estrutura de diretórios
 
 ```
@@ -158,7 +168,7 @@ notas-cli/
 ├── .vscode/                   # formatar ao salvar e extensões recomendadas
 ├── data/turma.json            # dados de entrada
 ├── demo/                      # arquivos ruins para a demonstração + roteiro
-├── docs/                      # decisões de arquitetura
+├── docs/                      # arquitetura, aprofundamento, validação e perguntas
 ├── src/
 │   ├── domain/                # tipos e regras de negócio puras
 │   ├── io/                    # leitura do arquivo JSON
